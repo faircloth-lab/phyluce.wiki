@@ -5,9 +5,9 @@
 * update version number in phyluce/__init__.py
 * commit changes and tag code
 
-    git commit -m 'commit messages'
-    git tag -a v1.5.0 -m 'phyluce 1.5.0'
-    git push origin --tags
+        git commit -m 'commit messages'
+        git tag -a v1.5.0 -m 'phyluce 1.5.0'
+        git push origin --tags
 
 * go to conda-recipes.  make sure you've pulled/made any changes.
 * update version for phyluce recipe
