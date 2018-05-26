@@ -1,5 +1,3 @@
-# Preparing itero release
-
 * Commit all changes to repo.  Merge into master.
 * Be sure to update `__version__` in [init.py](https://github.com/faircloth-lab/itero/blob/master/itero/__init__.py)
 * Tag release and push tags to github
