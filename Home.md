@@ -5,8 +5,8 @@
 * Tag release and push tags to github
 
     ```bash
-    git tag -a v1.0.x -m 'phyluce version 1.0.x'
-    git push origin v1.0.x
+    git tag -a v1.6.x -m 'phyluce version 1.6.x'
+    git push origin v1.6.x
     ```
 * Navigate over to `bioconda-recipes`. Make a branch of master named `phyluce`. 
 
