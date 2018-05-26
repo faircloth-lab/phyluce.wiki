@@ -1,72 +1,49 @@
-# build a package (host machine)
+# Preparing itero release
 
-* update version number in documents
-* update version number in setup.py
-* update version number in `phyluce/__init__.py`
-* commit changes and tag code
+* Commit all changes to repo.  Merge into master.
+* Be sure to update `__version__` in [init.py](https://github.com/faircloth-lab/itero/blob/master/itero/__init__.py)
+* Tag release and push tags to github
 
-        git commit -m 'commit messages'
-        git tag -a v1.5.0 -m 'phyluce 1.5.0'
-        git push origin --tags
+    ```bash
+    git tag -a v1.0.x -m 'phyluce version 1.0.x'
+    git push origin v1.0.x
+    ```
+* Navigate over to `bioconda-recipes`. Make a branch of master named `phyluce`. 
 
-* go to conda-recipes.  make sure you've pulled/made any changes.
-* update version for phyluce recipe
-* build phyluce
+    ```bash
+    cd ~/git/bioconda-recipes
+    git br phyluce
+    git co phyluce
+    ```
 
-        conda build phyluce
+* Update meta.yaml (in phyluce branch).  Specifically, updated the `sha256` value for the tarball and:
 
-# build a package (other platform - centos6 as default)
+     ```bash
+     {% set version = "1.0.0" %}
+     ```
 
-* crank up a docker image
+* Run CircleCI tests locally
 
-        boot2docker up
-        docker images
-        docker run -i -t brantfaircloth/centos6-conda-build /bin/bash
-        cd conda-recipes
-        git pull
-        cd recipes
-        # make sure channel for faircloth lab has been added (TODO: add to docker)
-        conda config --add channels http://conda.binstar.org/faircloth-lab
-        conda build phyluce
+    ```
+    circleci build
+    ```
 
-* upload to binstar (see next)
+* If test pass, commit changes to the itero branch
 
-# upload package to binstar
+    ```
+    git add .
+    git commit -m 'Update phyluce to v1.0.x'
+    ```
 
-* upload to main
+* Push phyluce branch to origin:phyluce
 
-        binstar upload /Users/bcf/anaconda/conda-bld/osx-64/phyluce-1.5-py27_0.tar.bz2
+    ```
+    git push origin phyluce
+    ```
+* Wait for remote tests to pass on CircleCI
+* Create a pull request for the updated branch
+* Delete the local branch
 
-* upload to testing
-
-        binstar upload -c test /Users/bcf/anaconda/conda-bld/osx-64/phyluce-1.5-py27_0.tar.bz2
-
-* remove a package (from any channel)
-
-        binstar remove faircloth-lab/phyluce/1.5/osx-64/phyluce-1.5-py27_0.tar.bz2
-
-# test package in conda environment (host machine)
-
-* create a new environment
-
-        conda create -n test python
-
-* switch to test environment
-
-        source activate test
-
-* add the testing channel
-    
-        conda config --add channels http://conda.binstar.org/faircloth-lab/channel/test
-
-* install phyluce
-    
-        conda install phyluce=1.5
-
-* when done, deactive environment
-
-        source deactivate
-
-* remove environment (if desired)
-
-        conda env remove -n test
+    ```
+    git branch -D phyluce
+    ```
