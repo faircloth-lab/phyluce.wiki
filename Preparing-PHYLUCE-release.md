@@ -1,7 +1,10 @@
 # Preparing phyluce release
 
 * Commit all changes to repo.  Merge into master.
-* Be sure to update `__version__` in [init.py](https://github.com/faircloth-lab/phyluce/blob/master/phyluce/__init__.py); [setup.py](https://github.com/faircloth-lab/phyluce/blob/master/setup.py) and [conf.py](https://github.com/faircloth-lab/phyluce/blob/master/docs/conf.py)
+* Be sure to update `__version__` in 
+    #. [init.py](https://github.com/faircloth-lab/phyluce/blob/master/phyluce/__init__.py)
+    #. [setup.py](https://github.com/faircloth-lab/phyluce/blob/master/setup.py)
+    #. [conf.py](https://github.com/faircloth-lab/phyluce/blob/master/docs/conf.py)
 * Tag release and push tags to github
 
     ```bash
