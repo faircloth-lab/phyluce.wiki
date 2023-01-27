@@ -1,54 +1,6 @@
 # Preparing phyluce release
 
-* Commit all changes to repo.  Merge into master.
-* Be sure to update `__version__` in 
-
-    1. [init.py](https://github.com/faircloth-lab/phyluce/blob/master/phyluce/__init__.py)
-    2. [setup.py](https://github.com/faircloth-lab/phyluce/blob/master/setup.py)
-    3. [conf.py](https://github.com/faircloth-lab/phyluce/blob/master/docs/conf.py)
-
-* Tag release and push tags to github
-
-    ```bash
-    git tag -a v1.6.x -m 'phyluce version 1.6.x'
-    git push origin v1.6.x
-    ```
-* Navigate over to `bioconda-recipes`. Make a branch of master named `phyluce`. 
-
-    ```bash
-    cd ~/git/bioconda-recipes
-    git br phyluce
-    git co phyluce
-    ```
-
-* Update meta.yaml (in phyluce branch).  Specifically, updated the `sha256` value for the tarball and:
-
-     ```bash
-     {% set version = "1.0.0" %}
-     ```
-
-* Run CircleCI tests locally
-
-    ```
-    circleci build
-    ```
-
-* If test pass, commit changes to the itero branch
-
-    ```
-    git add .
-    git commit -m 'Update phyluce to v1.0.x'
-    ```
-
-* Push phyluce branch to origin:phyluce
-
-    ```
-    git push origin phyluce
-    ```
-* Wait for remote tests to pass on CircleCI
-* Create a pull request for the updated branch
-* Delete the local branch
-
-    ```
-    git branch -D phyluce
-    ```
+* Commit all changes to repo.  Merge into master.  Formatting and auto-tests should run (and pass).
+* After passing, be sure that `__version__` in `__init__.py` has been incremented appropriately.
+* Manually run the packaging workflow.  This should build the distrib `yml` files as well as prepare a docker image.  Sometimes the docker image is tricky to get correct, so there is a separate, detached workflow for preparing that image.
+* Once all that is good, prepare tagged release through github interface (be sure to create a new tag) and edit the version numbers in the installation instructions.
